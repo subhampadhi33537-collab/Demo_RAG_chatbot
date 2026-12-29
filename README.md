@@ -16,11 +16,11 @@ python -m uvicorn main:app --reload
 
 Open `http://127.0.0.1:8000`. Upload a PDF, wait for indexing to finish, and ask a question. The chat API and interactive UI are served by the same FastAPI app.
 
-## Deploy to Render
+## Deploy to Render with Docker
 
 1. Push this repository to GitHub.
-2. In Render, create a **Blueprint** using the `render.yaml` at the repository root (or create a Python web service from this directory).
+2. In Render, create a **Blueprint** using the `render.yaml` at the repository root. Render builds the service from `Dockerfile`.
 3. Set the `GROQ_API_KEY` environment variable in the Render dashboard.
-4. Deploy. Render installs `requirements.txt` and starts the app with Uvicorn; the UI is available at the service URL.
+4. Deploy. The container listens on Render's `PORT`; the UI is available at the service URL.
 
-The service needs outbound access to download the sentence-transformer model the first time it indexes a PDF. Uploaded files and generated indexes are stored on the service filesystem; on Render's free plan, that filesystem is ephemeral and uploaded documents are not guaranteed to survive a restart or redeploy.
+The service needs outbound access to download the sentence-transformer model when it starts. Uploaded files and generated indexes are stored on the container filesystem; on Render's free plan, that filesystem is ephemeral and uploaded documents are not guaranteed to survive a restart or redeploy.

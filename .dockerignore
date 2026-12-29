@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+documents
+faiss_index
+*.pdf
