@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Chat with your PDFs using Document AI.">
+    <title>Document AI — Chat with your knowledge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="Document AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7"/></svg>
+          </span>
+          <span>document<span class="brand-light">ai</span></span>
+        </a>
+
+        <button class="new-chat-button" id="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New conversation
+        </button>
+
+        <div class="sidebar-section">
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <div class="workspace-card">
+            <span class="workspace-icon" aria-hidden="true">✳</span>
+            <span><strong>Personal space</strong><small>Private workspace</small></span>
+            <span class="online-dot" title="Ready"></span>
+          </div>
+        </div>
+
+        <div class="sidebar-section documents-section">
+          <div class="section-heading">
+            <p class="eyebrow">YOUR DOCUMENTS</p>
+            <span class="file-count" id="file-count">0</span>
+          </div>
+          <div class="document-empty" id="document-empty">
+            <span class="empty-file-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h4"/></svg>
+            </span>
+            <span>No documents yet</span>
+            <small>Upload a PDF to get started</small>
+          </div>
+          <ul class="document-list" id="document-list" aria-live="polite"></ul>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span aria-hidden="true">♧</span>
+            <p><strong>Your files, your answers.</strong><br>Answers are grounded in the PDFs you upload.</p>
+          </div>
+          <div class="profile">
+            <div class="avatar avatar-profile">Y</div>
+            <span><strong>Your workspace</strong><small>PDF assistant</small></span>
+            <button class="icon-button help-button" id="help-button" type="button" aria-label="About Document AI" title="About">?</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-button" type="button" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong>New conversation</strong></div>
+          <div class="topbar-right">
+            <span class="connection-status"><span class="online-dot"></span><span id="connection-label">Ready to chat</span></span>
+            <button class="icon-button" id="clear-button" type="button" aria-label="Clear conversation" title="Clear conversation">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l.8 13h11.4l.8-13M9 7V4h6v3"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orbit">
+              <div class="welcome-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M10 4.5h9l5 5V26a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M19 4.5v5h5M12 16h8M12 20h8"/></svg>
+              </div>
+              <span class="orbit-dot orbit-dot-one"></span>
+              <span class="orbit-dot orbit-dot-two"></span>
+            </div>
+            <p class="welcome-kicker">YOUR PERSONAL PDF ASSISTANT</p>
+            <h1>Make sense of<br><span>what you read.</span></h1>
+            <p class="welcome-copy">Drop in a document and ask anything. Get clear, useful answers grounded in your own files.</p>
+
+            <button class="upload-dropzone" id="dropzone" type="button">
+              <span class="upload-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+              </span>
+              <span class="dropzone-copy"><strong>Click to upload <span>or drag and drop</span></strong><small>PDF files only · Upload one document at a time</small></span>
+              <span class="upload-arrow" aria-hidden="true">↗</span>
+            </button>
+            <input id="file-input" type="file" accept=".pdf,application/pdf" hidden>
+            <p class="upload-feedback" id="upload-feedback" role="status"></p>
+
+            <div class="suggestions">
+              <p class="eyebrow">TRY ASKING</p>
+              <div class="suggestion-grid">
+                <button class="suggestion-card" type="button" data-question="What is this document about?">
+                  <span class="suggestion-icon purple" aria-hidden="true">✧</span>
+                  <span><strong>Give me the overview</strong><small>Summarize the main ideas</small></span>
+                  <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="suggestion-card" type="button" data-question="What are the key points I should remember?">
+                  <span class="suggestion-icon peach" aria-hidden="true">⌁</span>
+                  <span><strong>Find the key points</strong><small>Pull out the important details</small></span>
+                  <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="suggestion-card" type="button" data-question="What actions or next steps are mentioned?">
+                  <span class="suggestion-icon green" aria-hidden="true">↗</span>
+                  <span><strong>What should I do next?</strong><small>Find actions and next steps</small></span>
+                  <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="suggestion-card" type="button" data-question="Explain the most important terms in simple language.">
+                  <span class="suggestion-icon blue" aria-hidden="true">◎</span>
+                  <span><strong>Explain something simply</strong><small>Make complex ideas clearer</small></span>
+                  <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="message-list" id="message-list"></div>
+        </section>
+
+        <footer class="composer-area">
+          <form class="composer" id="chat-form">
+            <textarea id="question-input" rows="1" placeholder="Ask anything about your documents..." aria-label="Your question" required></textarea>
+            <div class="composer-tools">
+              <span class="composer-hint"><span class="hint-sparkle" aria-hidden="true">✳</span> Answers are based on your uploaded PDFs</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send question" disabled>
+                <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">Document AI can make mistakes. Please verify important information.</p>
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
